@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IBRA STORE | Premium Tech & Soft</title>
+    <style>
+        /* ОСНОВНЫЕ ЦВЕТА И ПЕРЕМЕННЫЕ */
+        :root {
+            --bg: #0b0e14;
+            --card-bg: #161b22;
+            --accent: #00d2ff;
+            --accent-glow: rgba(0, 210, 255, 0.3);
+            --success: #2ecc71;
+            --text-main: #ffffff;
+            --text-dim: #8b949e;
+            --glass: rgba(22, 27, 34, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* ШАПКА (HEADER) */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+            opacity: 0.8;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+            opacity: 1;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        #cart-count {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: var(--accent);
+            color: #000;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        /* ГЕРОЙ-БЛОК */
+        .hero {
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #162a44 0%, var(--bg) 80%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .hero p {
+            color: var(--text-dim);
+            max-width: 600px;
+            font-size: 1.1rem;
+        }
+
+        /* СЕТКА ТОВАРОВ */
+        .shop-container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5), 0 0 15px var(--accent-glow);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 180px;
+            background: #1c2128;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #2d333b;
+            transition: 0.3s;
+        }
+
+        .card:hover .card-img {
+            color: var(--accent);
+            background: #21262d;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .card-price {
+            font-size: 1.3rem;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .btn-buy {
+            margin-top: auto;
+            background: transparent;
+            border: 1.5px solid var(--accent);
+            color: var(--accent);
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .btn-buy:hover {
+            background: var(--accent);
+            color: #000;
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        .btn-buy.added {
+            background: var(--success);
+            border-color: var(--success);
+            color: #fff;
+        }
+
+        /* УВЕДОМЛЕНИЕ */
+        #toast {
+            position: fixed;
+            bottom: -100px;
+            right: 20px;
+            background: var(--accent);
+            color: #000;
+            padding: 15px 25px;
+            border-radius: 12px;
+            font-weight: bold;
+            transition: 0.5s ease-in-out;
+            z-index: 10000;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+
+        #toast.show {
+            bottom: 30px;
+        }
+
+        /* ФУТЕР */
+        footer {
+            text-align: center;
+            padding: 50px 0;
+            color: var(--text-dim);
+            font-size: 13px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">IBRA STORE</div>
+    <nav>
+        <a href="#">ГЛАВНАЯ</a>
+        <a href="#">КАТАЛОГ</a>
+        <a href="#">ПОДДЕРЖКА</a>
+        <span class="cart-icon">
+            🛒 <span id="cart-count">0</span>
+        </span>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>LEVEL UP YOUR GEAR</h1>
+    <p>Лучшее железо и софт для профессиональной настройки и оптимизации твоей системы.</p>
+</section>
+
+<div class="shop-container">
+    <div class="card">
+        <div class="card-img">💾</div>
+        <div class="card-title">M.2 SSD Samsung 980 PRO 1TB</div>
+        <div class="card-price">185 AZN</div>
+        <button class="btn-buy" onclick="addToCart(this)">В корзину</button>
+    </div>
+
+    <div class="card">
+        <div class="card-img">⚡</div>
+        <div class="card-title">IBRA Optimizer V2 (License)</div>
+        <div class="card-price">25 AZN</div>
+        <button class="btn-buy" onclick="addToCart(this)">В корзину</button>
+    </div>
+
+    <div class="card">
+        <div class="card-img">🎮</div>
+        <div class="card-title">RTX 4070 SUPER MSI Gaming</div>
+        <div class="card-price">1450 AZN</div>
+        <button class="btn-buy" onclick="addToCart(this)">В корзину</button>
+    </div>
+
+    <div class="card">
+        <div class="card-img">🔥</div>
+        <div class="card-title">Core i7-14700K Desktop CPU</div>
+        <div class="card-price">790 AZN</div>
+        <button class="btn-buy" onclick="addToCart(this)">В корзину</button>
+    </div>
+
+    <div class="card">
+        <div class="card-img">🧊</div>
+        <div class="card-title">DeepCool LS720 Liquid Cooler</div>
+        <div class="card-price">220 AZN</div>
+        <button class="btn-buy" onclick="addToCart(this)">В корзину</button>
+    </div>
+
+    <div class="card">
+        <div class="card-img">📡</div>
+        <div class="card-title">ASUS ROG Wi-Fi 7 Adapter</div>
+        <div class="card-price">110 AZN</div>
+        <button class="btn-buy" onclick="addToCart(this)">В корзину</button>
+    </div>
+</div>
+
+<div id="toast">✅ Товар добавлен в корзину!</div>
+
+<footer>
+    &copy; 2026 IBRA STORE | Разработано с использованием передовых GUI технологий.
+</footer>
+
+<script>
+    let count = 0;
+    const countDisplay = document.getElementById('cart-count');
+    const toast = document.getElementById('toast');
+
+    function addToCart(btn) {
+        // Увеличиваем счетчик
+        count++;
+        countDisplay.innerText = count;
+
+        // Эффект кнопки
+        const originalText = btn.innerText;
+        btn.innerText = 'ДОБАВЛЕНО';
+        btn.classList.add('added');
+        btn.disabled = true;
+
+        // Показываем уведомление
+        toast.classList.add('show');
+
+        setTimeout(() => {
+            toast.classList.remove('show');
+            btn.innerText = originalText;
+            btn.classList.remove('added');
+            btn.disabled = false;
+        }, 2500);
+    }
+</script>
+
+</body>
+</html>
